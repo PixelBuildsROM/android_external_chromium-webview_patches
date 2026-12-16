@@ -1,7 +1,7 @@
-From 8dd23a1221bde3c863769dc261d6d9f1288c3579 Mon Sep 17 00:00:00 2001
+From 1cf50d171d549eaebef4801fbc324ff86ff12342 Mon Sep 17 00:00:00 2001
 From: Danny Baumann <dannybaumann@web.de>
 Date: Thu, 18 May 2017 11:04:40 +0200
-Subject: [PATCH 01/13] Add support for getting updates for theme color
+Subject: [PATCH 01/12] Add support for getting updates for theme color
  changes.
 
 ---
@@ -14,18 +14,18 @@ Subject: [PATCH 01/13] Add support for getting updates for theme color
  6 files changed, 75 insertions(+)
 
 diff --git a/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromium.java b/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromium.java
-index 6b451fb8379d7..2371c0087f045 100644
+index c60c2c4c347d3..1aebcc2e091ff 100644
 --- a/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromium.java
 +++ b/android_webview/glue/java/src/com/android/webview/chromium/WebViewChromium.java
-@@ -96,6 +96,7 @@ import org.chromium.components.embedder_support.application.ClassLoaderContextWr
+@@ -95,6 +95,7 @@ import org.chromium.components.embedder_support.application.ClassLoaderContextWr
  import org.chromium.content_public.browser.MessagePayload;
  import org.chromium.content_public.browser.NavigationHistory;
  import org.chromium.content_public.browser.SmartClipProvider;
 +import org.chromium.content_public.browser.WebContents;
- import org.chromium.url.GURL;
  
  import java.io.BufferedWriter;
-@@ -1307,6 +1308,13 @@ class WebViewChromium
+ import java.io.File;
+@@ -1093,6 +1094,13 @@ class WebViewChromium
          }
      }
  
@@ -159,7 +159,7 @@ diff --git a/android_webview/java/src/org/chromium/android_webview/AwWebContents
 index c4d9177c1eed2..445f240875f49 100644
 --- a/android_webview/java/src/org/chromium/android_webview/AwWebContentsObserver.java
 +++ b/android_webview/java/src/org/chromium/android_webview/AwWebContentsObserver.java
-@@ -275,6 +275,14 @@ public class AwWebContentsObserver extends WebContentsObserver {
+@@ -227,6 +227,14 @@ public class AwWebContentsObserver extends WebContentsObserver {
                              0, new PageCommitVisibleCallback(navigation));
                  });
  
@@ -174,7 +174,7 @@ index c4d9177c1eed2..445f240875f49 100644
          if (client != null && navigation.isPrimaryMainFrameFragmentNavigation()) {
              // Note fragment navigations do not have a matching onPageStarted.
              client.getCallbackHelper().postOnPageFinished(url);
-@@ -293,6 +301,13 @@ public class AwWebContentsObserver extends WebContentsObserver {
+@@ -245,6 +253,13 @@ public class AwWebContentsObserver extends WebContentsObserver {
          }
      }
  

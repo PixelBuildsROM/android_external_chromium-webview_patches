@@ -1,7 +1,7 @@
-From 9781ac7ca2a8f5aaac4257ea0c57c8ffb4dc72c6 Mon Sep 17 00:00:00 2001
+From 934827580b221d32c44eae5ebfa3ca0d3b8e7760 Mon Sep 17 00:00:00 2001
 From: "Kevin F. Haggerty" <haggertk@lineageos.org>
 Date: Sat, 27 Jun 2026 10:56:53 -0600
-Subject: [PATCH 13/13] android: Don't unconditionally include dev_ui in
+Subject: [PATCH 12/12] android: Don't unconditionally include dev_ui in
  chrome/browser:core
 
 ---
@@ -9,30 +9,30 @@ Subject: [PATCH 13/13] android: Don't unconditionally include dev_ui in
  1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 814b9d649a316..2cf1bb7457db0 100644
+index b2a20a729e8cc..41382c08dc84d 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -1859,7 +1859,6 @@ source_set("core") {
+@@ -1507,7 +1507,6 @@ source_set("core") {
        "//chrome/browser/commerce",
        "//chrome/browser/commerce/android:shopping_service_jni",
        "//chrome/browser/composeplate/android:jni_headers",
 -      "//chrome/browser/dev_ui",
+       "//chrome/browser/download/android:jni_headers",
        "//chrome/browser/feed",
        "//chrome/browser/finds/core",
-       "//chrome/browser/flags:flags_android",
-@@ -1899,6 +1898,12 @@ source_set("core") {
-       "//services/webnn/public/mojom:features",
-       "//ui/compositor",
-     ]
+@@ -1557,6 +1556,12 @@ source_set("core") {
+         "//ui/webui/resources/cr_components/history:mojo_bindings",
+       ]
+     }
 +
 +    if (dfmify_dev_ui) {
 +      deps += [
 +        "//chrome/browser/dev_ui",
 +      ]
 +    }
-   }
- 
-   if (enable_offline_pages) {
+   } else {
+     public_deps = [
+       "//chrome/browser/ui/omnibox/omnibox_everywhere:impl",
 -- 
 2.53.0
 

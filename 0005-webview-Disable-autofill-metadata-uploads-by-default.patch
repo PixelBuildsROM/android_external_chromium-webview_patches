@@ -1,7 +1,7 @@
-From c5c5bd63d103c4abb48c72d580c13237f0421ab7 Mon Sep 17 00:00:00 2001
+From 0aafc248e79eb7f8cb1c372df780ef041757cd44 Mon Sep 17 00:00:00 2001
 From: "Kevin F. Haggerty" <haggertk@lineageos.org>
 Date: Tue, 28 Sep 2021 08:43:01 -0600
-Subject: [PATCH 05/13] webview: Disable autofill metadata uploads by default
+Subject: [PATCH 05/12] webview: Disable autofill metadata uploads by default
 
 * [haggertk - 2021-11-16] - Update per d85f6c03db147
   (Reland "[Autofill] Inline kAutofillMetadataUploads")

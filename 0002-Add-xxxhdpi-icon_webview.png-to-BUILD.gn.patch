@@ -1,14 +1,14 @@
-From 5d5924b968182320c61bdb91b51bec5c1e1a09ce Mon Sep 17 00:00:00 2001
+From 2386465c828b63534312af4b95d6b7ca2bb75792 Mon Sep 17 00:00:00 2001
 From: "Kevin F. Haggerty" <haggertk@lineageos.org>
 Date: Tue, 19 May 2020 17:21:42 -0600
-Subject: [PATCH 02/13] Add xxxhdpi icon_webview.png to BUILD.gn
+Subject: [PATCH 02/12] Add xxxhdpi icon_webview.png to BUILD.gn
 
 ---
  android_webview/nonembedded/BUILD.gn | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/android_webview/nonembedded/BUILD.gn b/android_webview/nonembedded/BUILD.gn
-index d43d8d9b9bda8..936d0bec9fadd 100644
+index 040ba38b03a91..6b2ecf8c2f489 100644
 --- a/android_webview/nonembedded/BUILD.gn
 +++ b/android_webview/nonembedded/BUILD.gn
 @@ -197,6 +197,7 @@ android_resources("icon_resources") {
