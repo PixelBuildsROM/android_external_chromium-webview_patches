@@ -1570,8 +1570,8 @@ index ad4be30c7921c..732f46b02b8b8 100644
 +
 +        <!-- Non default experiments. -->
 +        <div id="non-default-cromite-experiments">
-+          ${this.nonDefaultCromiteFeatures.map(feature => html`
-+            <flags-experiment id="${feature.internal_name}" .data="${feature}"
++          ${this.nonDefaultCromiteFeatures.map(item => html`
++            <flags-experiment id="${item.internal_name}" .data="${item}"
 +                @select-change="${this.onSelectChange_}"
 +                @textarea-change="${this.onTextareaChange_}"
 +                @input-change="${this.onInputChange_}">
@@ -1580,8 +1580,8 @@ index ad4be30c7921c..732f46b02b8b8 100644
 +        </div>
 +        <!-- Experiments with default settings. -->
 +        <div id="cromite-experiments">
-+          ${this.defaultCromiteFeatures.map(feature => html`
-+            <flags-experiment id="${feature.internal_name}" .data="${feature}"
++          ${this.defaultCromiteFeatures.map(item => html`
++            <flags-experiment id="${item.internal_name}" .data="${item}"
 +                @select-change="${this.onSelectChange_}"
 +                @textarea-change="${this.onTextareaChange_}"
 +                @input-change="${this.onInputChange_}">
